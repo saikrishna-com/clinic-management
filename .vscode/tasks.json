@@ -1,0 +1,36 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Doctor Booking API",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"services/api",
+				"run",
+				"dev"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		},
+		{
+			"label": "Run Doctor Booking Web",
+			"type": "shell",
+			"command": "npm",
+			"args": [
+				"--prefix",
+				"services/web",
+				"run",
+				"dev",
+				"--",
+				"--host",
+				"127.0.0.1"
+			],
+			"isBackground": true,
+			"problemMatcher": [],
+			"group": "build"
+		}
+	]
+}

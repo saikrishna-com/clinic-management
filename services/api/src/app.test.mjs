@@ -1,12 +1,11 @@
 import request from "supertest";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import appModule from "./app.js";
-import routesModule from "./routes.js";
-import storeModule from "./store.js";
+import { createRequire } from "node:module";
 
-const { createApp } = appModule;
-const { resetOtpChallenges, appointmentTimeIsFuture } = routesModule;
-const { resetStore, store } = storeModule;
+const require = createRequire(import.meta.url);
+const { createApp } = require("./app.js");
+const { resetOtpChallenges, appointmentTimeIsFuture } = require("./routes.js");
+const { resetStore, store } = require("./store.js");
 
 const app = createApp();
 const password = "StrongPass123!";

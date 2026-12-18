@@ -8,7 +8,7 @@ const { createApp } = appModule;
 const { resetOtpChallenges, appointmentTimeIsFuture } = routesModule;
 const { resetStore, store } = storeModule;
 
-const app = (0, app_1.createApp)();
+const app = createApp();
 const password = "StrongPass123!";
 const phone = "+919876543210";
 let tokenOne = "";

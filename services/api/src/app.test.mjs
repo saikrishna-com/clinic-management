@@ -32,6 +32,8 @@ async function signup(name, email, role = "patient") {
 }
 beforeEach(async () => {
     let requestNumber = 0;
+    vi.stubEnv("MONGODB_URI", "");
+    vi.stubEnv("MONGO_URI", "");
     vi.stubEnv("AUTHKEY", "test-authkey");
     vi.stubEnv("WIDGET_ID", "test-widget");
     vi.stubEnv("TOKEN_AUTH", "test-token-auth");

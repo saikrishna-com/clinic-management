@@ -23,6 +23,7 @@ pipeline {
                 sh '''
                     docker run --rm \
                       --user "$(id -u):$(id -g)" \
+                      -e HOME=/tmp \
                       -v "$WORKSPACE:/workspace" \
                       -w /workspace/services/api \
                       node:22-bookworm-slim \
@@ -36,6 +37,7 @@ pipeline {
                 sh '''
                     docker run --rm \
                       --user "$(id -u):$(id -g)" \
+                      -e HOME=/tmp \
                       -v "$WORKSPACE:/workspace" \
                       -w /workspace/services/web \
                       node:22-bookworm-slim \
